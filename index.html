@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+button {
+  padding: 12px 25px;
+  background: white;
+  color: black;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+/* Background slideshow */
+#slideshow {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: 2s;
+}
+
+/* Love animation */
+.heart {
+  position: fixed;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* Ending name */
+#finalName {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
+  font-size: 60px;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="slideshow"></div>
+
+<div class="container">
+  <h1 id="text">Alooo bubub 😆</h1>
+  <p>Klik pelan-pelan ya...</p>
+  <button onclick="start()">Mulai</button>
+</div>
+
+<h1 id="finalName">TIARA SESILAWATI ❤️</h1>
+
+<audio id="music" loop>
+  <source src="Selamat Ulang Tahun [Jamrud].mp3">
+</audio>
+
+<script>
+
+/* TEXT */
+let messages = [
+  "Alooo bubub 😆",
+  "Pelan-pelan ya bacanya...",
+  "Aku cuma mau bilang sesuatu",
+  "Di antara semua hal yang udah terjadi",
+  "aku bangga kamu udah sampe di titik ini",
+  "ga semua hal yang kamu lewatin itu mudah, aku tau itu",
+  "tapi kamu tetep jalan, tetep kuat",
+  "dan itu ga semua orang bisa",
+  "jujur...",
+  "aku ga nyangka kita bakal sejauh ini",
+  "awalnya aku kira kamu cuma bakal jadi lewat aja",
+  "tapi ternyata ga sesimpel itu",
+  "ada hal yang bikin aku tetep stay disini",
+  "walaupun kadang aku juga ga ngerti kenapa",
+  "tapi satu hal yang pasti...",
+  "kehadiran kamu ga pernah biasa",
+  "maaf ya aku ga hadir di hari spesial kamu",
+  "tapi gapapa ya...",
+  "karena setiap hari bakal jadi spesial kalau sama aku 😏",
+  "so yeah...",
+  "happy birthday ya 🎂"
+];
+
+let i = 0;
+
+/* START */
+function start() {
+  document.querySelector("button").style.display = "none";
+  document.getElementById("music").play();
+  nextText();
+  createHearts();
+  showSlides();
+}
+
+/* TEXT FLOW */
+function nextText() {
+  if (i < messages.length) {
+    document.getElementById("text").innerHTML = messages[i];
+    i++;
+    setTimeout(nextText, 2500);
+  } else {
+    document.getElementById("text").style.display = "none";
+    document.getElementById("finalName").style.display = "block";
+  }
+}
+
+/* LOVE */
+function createHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (10 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+
+/* SLIDESHOW */
+let images = ["IMG_20200219_220038_353.jpg", "IMG-20200821-WA0034.jpg", "IMG-20201008-WA0150.jpg"];
+let slideIndex = 0;
+
+function showSlides() {
+  let slideshow = document.getElementById("slideshow");
+  slideshow.innerHTML = "";
+
+  let img = document.createElement("img");
+  img.src = images[slideIndex];
+  img.className = "slide";
+
+  slideshow.appendChild(img);
+
+  setTimeout(() => {
+    img.style.opacity = 1;
+  }, 100);
+
+  slideIndex = (slideIndex + 1) % images.length;
+
+  setTimeout(showSlides, 4000);
+}
+
+</script>
+
+</body>
+</html>
